@@ -1,0 +1,13 @@
+--- Makefile.orig	2026-03-14 01:30:23.000000000 -0600
++++ Makefile	2026-11-28 10:54:38.226166633 -0700
+@@ -26,7 +26,8 @@
+ 	$(RM) *.o *~ $(PROG)
+ 
+ install: $(PROG)
+-	install -m 0755 $(PROG) rdcp rdpipe /usr/local/bin
++	mkdir -p $(DESTDIR)/usr/local/bin
++	install -m 0755 $(PROG) rdcp rdpipe $(DESTDIR)/usr/local/bin
+ 
+ uninstall:
+-	cd /usr/local/bin && $(RM) $(PROG) rdcp rdpipe 
++	cd $(DESTDIR)/usr/local/bin && $(RM) $(PROG) rdcp rdpipe 

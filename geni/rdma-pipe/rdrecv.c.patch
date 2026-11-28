@@ -1,0 +1,19 @@
+--- rdrecv.c.orig	2026-03-14 01:30:23.000000000 -0600
++++ rdrecv.c	2026-11-28 10:48:06.996594893 -0700
+@@ -80,8 +80,6 @@
+   char *key, *cbuf, *ports;
+   uint32_t keylen, keyIdx = 0, i = 0;
+ 
+-  int verbose = 0;
+-
+   int argv_idx = 1;
+ 
+   if (argc < 3) {
+@@ -90,7 +88,6 @@
+   }
+ 
+   if (strcmp(argv[argv_idx], "-v") == 0) {
+-    verbose++;
+     argv_idx++;
+   }
+ 
