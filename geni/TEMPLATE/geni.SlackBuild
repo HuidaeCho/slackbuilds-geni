@@ -77,14 +77,10 @@ if ls $CWD | grep -q '\.patch$'; then
 fi
 
 if [ -f configure ]; then
-  ./configure --help | grep -- --docdir &> /dev/null
-  if [ $? -eq 0 ]; then
+  if ./configure --help | grep -q -- --docdir; then
     DOCDIR=--docdir=/usr/doc/$PRGNAM-$VERSION
-  else
-    ./configure --help | grep -- --with-docdir &> /dev/null
-    if [ $? -eq 0 ]; then
-      DOCDIR=--with-docdir=/usr/doc/$PRGNAM-$VERSION
-    fi
+  elif ./configure --help | grep -q -- --with-docdir; then
+    DOCDIR=--with-docdir=/usr/doc/$PRGNAM-$VERSION
   fi
   set -e
   CFLAGS="$SLKCFLAGS" \
