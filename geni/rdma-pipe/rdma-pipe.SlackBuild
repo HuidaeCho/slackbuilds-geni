@@ -96,7 +96,7 @@ if [ -f configure ]; then
   make
 else
   set -e
-  make CFLAGS="$SLKCFLAGS" CXXFLAGS="$SLKCFLAGS"
+  make
 fi
 make install DESTDIR=$PKG
 #-GENI
