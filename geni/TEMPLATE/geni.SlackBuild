@@ -70,9 +70,11 @@ chown -R root:root .
 chmod -R u+w,go+r-w,a-s .
 
 #+GENI
-for i in $CWD/*.patch; do
-  patch -p0 < $i
-done
+if ls $CWD | grep -q '\.patch$'; then
+  for i in $CWD/*.patch; do
+    patch -p0 < $i
+  done
+fi
 
 if [ -f configure ]; then
   ./configure --help | grep -- --docdir &> /dev/null
