@@ -1,5 +1,5 @@
 --- rdrecv.c.orig	2026-03-14 01:30:23.000000000 -0600
-+++ rdrecv.c	2026-11-28 10:48:06.996594893 -0700
++++ rdrecv.c	2026-11-28 11:20:37.234352873 -0700
 @@ -80,8 +80,6 @@
    char *key, *cbuf, *ports;
    uint32_t keylen, keyIdx = 0, i = 0;
@@ -17,3 +17,18 @@
      argv_idx++;
    }
  
+@@ -196,10 +193,10 @@
+   if (!mr)
+     return 1;
+ 
+-  // qp_attr.cap.max_send_wr = 1;
+-  // qp_attr.cap.max_send_sge = 1;
+-  // qp_attr.cap.max_recv_wr = 1;
+-  // qp_attr.cap.max_recv_sge = 1;
++  qp_attr.cap.max_send_wr = 1;
++  qp_attr.cap.max_send_sge = 1;
++  qp_attr.cap.max_recv_wr = 1;
++  qp_attr.cap.max_recv_sge = 1;
+ 
+   qp_attr.send_cq = cq;
+   qp_attr.recv_cq = cq;
